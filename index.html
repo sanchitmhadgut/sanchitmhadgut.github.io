@@ -3,766 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sanchit Mhadgut - embedded systems, industrial automation and robotics. Explore STM32, ROS2 and sensor integration projects.">
     <title>Sanchit Navneet Mhadgut - Embedded Systems Portfolio</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            line-height: 1.7;
-            color: #2d3748;
-            background-color: #f8fafc;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        /* Header */
-        header {
-            background: #000;
-            color: white;
-            padding: 1rem 0;
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-            backdrop-filter: blur(10px);
-        }
-
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: white;
-            font-family: 'JetBrains Mono', monospace;
-        }
-
-        .nav-links {
-            display: flex;
-            list-style: none;
-        }
-
-        .nav-links li {
-            margin-left: 2.5rem;
-        }
-
-        .nav-links a {
-            color: white;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            font-weight: 500;
-            font-size: 0.95rem;
-            position: relative;
-        }
-
-        .nav-links a:hover {
-            color: #60a5fa;
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: -5px;
-            left: 0;
-            background-color: #60a5fa;
-            transition: width 0.3s ease;
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        /* Hero Section */
-        .hero {
-            height: 100vh;
-            background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.9)), 
-                        url('https://images.unsplash.com/photo-1635070041078-e363dbe005cb?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-            display: flex;
-            align-items: center;
-            text-align: center;
-            color: white;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.9) 100%);
-            z-index: 1;
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 2;
-        }
-
-        .hero-content h1 {
-            font-size: 4rem;
-            margin-bottom: 1.5rem;
-            color: white;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            background: linear-gradient(135deg, #fff 0%, #cbd5e0 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .hero-content p {
-            font-size: 1.5rem;
-            margin-bottom: 3rem;
-            color: #cbd5e0;
-            font-weight: 400;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 14px 35px;
-            background: #000;
-            color: white;
-            text-decoration: none;
-            border: 2px solid #000;
-            border-radius: 8px;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            font-family: 'Inter', sans-serif;
-            margin: 0 10px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .btn::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
-            transition: left 0.5s;
-        }
-
-        .btn:hover::before {
-            left: 100%;
-        }
-
-        .btn:hover {
-            background: transparent;
-            color: #000;
-            transform: translateY(-3px);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-        }
-
-        .btn-secondary {
-            background: transparent;
-            color: white;
-            border: 2px solid white;
-        }
-
-        .btn-secondary:hover {
-            background: white;
-            color: #000;
-        }
-
-        /* Sections */
-        section {
-            padding: 100px 0;
-        }
-
-        .section-title {
-            text-align: center;
-            margin-bottom: 4rem;
-            font-size: 2.8rem;
-            color: #1a202c;
-            position: relative;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-        }
-
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: -15px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 80px;
-            height: 4px;
-            background: linear-gradient(135deg, #000 0%, #4a5568 100%);
-            border-radius: 2px;
-        }
-
-        /* About Section */
-        .about-content {
-            display: grid;
-            grid-template-columns: 1fr 2fr;
-            gap: 4rem;
-            align-items: center;
-        }
-
-        .profile-img {
-            width: 100%;
-            border-radius: 20px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
-            border: 8px solid #fff;
-            transition: transform 0.3s ease;
-        }
-
-        .profile-img:hover {
-            transform: scale(1.02);
-        }
-
-        .contact-info {
-            margin-top: 2.5rem;
-            padding: 2rem;
-            background: #fff;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-            border: 1px solid #e2e8f0;
-        }
-
-        .contact-info h4 {
-            color: #1a202c;
-            margin-bottom: 1.5rem;
-            font-weight: 600;
-            font-size: 1.3rem;
-        }
-
-        .contact-info p {
-            margin: 1rem 0;
-            display: flex;
-            align-items: center;
-            font-weight: 500;
-        }
-
-        .contact-info i {
-            margin-right: 12px;
-            color: #000;
-            width: 20px;
-            text-align: center;
-        }
-
-        /* Education Section */
-        .education-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
-            gap: 2.5rem;
-            margin-top: 2rem;
-        }
-
-        .education-item {
-            background: white;
-            padding: 2.5rem;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-            border-left: 5px solid #000;
-            transition: transform 0.3s ease;
-        }
-
-        .education-item:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
-        }
-
-        .education-item h3 {
-            color: #1a202c;
-            margin-bottom: 0.8rem;
-            font-weight: 600;
-            font-size: 1.3rem;
-        }
-
-        .education-date {
-            color: #4a5568;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-            font-size: 0.95rem;
-        }
-
-        .education-location {
-            color: #718096;
-            font-style: italic;
-            margin-bottom: 1.2rem;
-            font-size: 0.9rem;
-        }
-
-        /* Projects Section */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
-            gap: 2.5rem;
-        }
-
-        .project-card {
-            background: white;
-            padding: 2.5rem;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-            transition: all 0.3s ease;
-            border-top: 5px solid #000;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .project-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 5px;
-            background: linear-gradient(135deg, #000 0%, #4a5568 100%);
-        }
-
-        .project-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
-        }
-
-        .project-card h3 {
-            margin-bottom: 1.2rem;
-            color: #1a202c;
-            font-weight: 600;
-            font-size: 1.4rem;
-        }
-
-        .project-link {
-            color: #000;
-            text-decoration: none;
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            margin-top: 1.5rem;
-            transition: color 0.3s ease;
-        }
-
-        .project-link:hover {
-            color: #4a5568;
-        }
-
-        .project-link i {
-            margin-left: 8px;
-            transition: transform 0.3s ease;
-        }
-
-        .project-link:hover i {
-            transform: translateX(4px);
-        }
-
-        /* GitHub Repositories Section */
-        .repos-section {
-            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
-        }
-
-        .repos-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 3rem;
-        }
-
-        .repos-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
-            gap: 2.5rem;
-            margin-bottom: 3rem;
-        }
-
-        .repo-card {
-            background: white;
-            padding: 2rem;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-            transition: all 0.3s ease;
-            border-left: 5px solid #000;
-        }
-
-        .repo-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
-        }
-
-        .repo-card h3 {
-            color: #1a202c;
-            margin-bottom: 0.8rem;
-            font-weight: 600;
-        }
-
-        .repo-card h3 a {
-            color: #1a202c;
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-
-        .repo-card h3 a:hover {
-            color: #000;
-        }
-
-        .repo-description {
-            color: #4a5568;
-            margin-bottom: 1.5rem;
-            line-height: 1.6;
-        }
-
-        .repo-meta {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1.5rem;
-        }
-
-        .repo-language {
-            display: flex;
-            align-items: center;
-            color: #4a5568;
-            font-size: 0.9rem;
-            font-weight: 500;
-        }
-
-        .language-color {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            margin-right: 8px;
-            background: #000;
-        }
-
-        .repo-stats {
-            display: flex;
-            gap: 1.2rem;
-            font-size: 0.9rem;
-            color: #4a5568;
-        }
-
-        .repo-stat {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-weight: 500;
-        }
-
-        .repo-topics {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.6rem;
-            margin-top: 1.5rem;
-        }
-
-        .repo-topic {
-            background: #f7fafc;
-            color: #2d3748;
-            padding: 0.4rem 1rem;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 500;
-            border: 1px solid #e2e8f0;
-            transition: all 0.3s ease;
-        }
-
-        .repo-topic:hover {
-            background: #000;
-            color: white;
-        }
-
-        .loading {
-            text-align: center;
-            padding: 3rem;
-            color: #4a5568;
-            font-size: 1.1rem;
-        }
-
-        .error {
-            text-align: center;
-            padding: 3rem;
-            color: #1a202c;
-            background: #fff;
-            border-radius: 15px;
-            border: 1px solid #e2e8f0;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-        }
-
-        /* Skills Section */
-        .skills-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 2.5rem;
-        }
-
-        .skill-category {
-            background: white;
-            padding: 2.5rem;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-            border-top: 5px solid #000;
-            transition: transform 0.3s ease;
-        }
-
-        .skill-category:hover {
-            transform: translateY(-5px);
-        }
-
-        .skill-category h3 {
-            color: #1a202c;
-            margin-bottom: 1.5rem;
-            border-bottom: 2px solid #f1f5f9;
-            padding-bottom: 0.8rem;
-            font-weight: 600;
-            font-size: 1.3rem;
-        }
-
-        .skill-items {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-
-        .skill-item {
-            background: #f7fafc;
-            padding: 0.7rem 1.3rem;
-            border-radius: 25px;
-            font-size: 0.9rem;
-            border: 1px solid #e2e8f0;
-            color: #2d3748;
-            font-weight: 500;
-            transition: all 0.3s ease;
-        }
-
-        .skill-item:hover {
-            background: #000;
-            color: white;
-            transform: translateY(-2px);
-        }
-
-        /* Memberships & Achievements */
-        .achievements-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 2.5rem;
-        }
-
-        .achievement-card {
-            background: white;
-            padding: 2.5rem;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-            border-left: 5px solid #000;
-            transition: transform 0.3s ease;
-        }
-
-        .achievement-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
-        }
-
-        .achievement-card h3 {
-            color: #1a202c;
-            margin-bottom: 1.2rem;
-            font-weight: 600;
-            font-size: 1.3rem;
-        }
-
-        .role-item {
-            margin-bottom: 1.5rem;
-            padding-bottom: 1.5rem;
-            border-bottom: 1px solid #f1f5f9;
-        }
-
-        .role-item:last-child {
-            margin-bottom: 0;
-            padding-bottom: 0;
-            border-bottom: none;
-        }
-
-        .role-title {
-            font-weight: 600;
-            color: #1a202c;
-            margin-bottom: 0.5rem;
-        }
-
-        .role-date {
-            color: #4a5568;
-            font-size: 0.9rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .role-description {
-            color: #4a5568;
-            font-size: 0.95rem;
-            line-height: 1.5;
-        }
-
-        /* Contact Section */
-        .contact-form {
-            max-width: 700px;
-            margin: 0 auto;
-        }
-
-        .form-group {
-            margin-bottom: 2rem;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 0.8rem;
-            font-weight: 600;
-            color: #1a202c;
-            font-size: 1rem;
-        }
-
-        .form-group input,
-        .form-group textarea {
-            width: 100%;
-            padding: 15px 20px;
-            border: 2px solid #e2e8f0;
-            border-radius: 10px;
-            font-size: 1rem;
-            background: white;
-            transition: all 0.3s ease;
-            font-family: 'Inter', sans-serif;
-        }
-
-        .form-group input:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-color: #000;
-            box-shadow: 0 0 0 3px rgba(0,0,0,0.1);
-        }
-
-        .form-group textarea {
-            height: 180px;
-            resize: vertical;
-        }
-
-        /* Footer */
-        footer {
-            background: #000;
-            color: white;
-            text-align: center;
-            padding: 4rem 0;
-        }
-
-        .social-links {
-            margin-bottom: 2.5rem;
-        }
-
-        .social-links a {
-            color: white;
-            margin: 0 20px;
-            font-size: 1.6rem;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            display: inline-block;
-        }
-
-        .social-links a:hover {
-            color: #60a5fa;
-            transform: translateY(-3px);
-        }
-
-        .footer-contact {
-            margin-bottom: 2.5rem;
-        }
-
-        .footer-contact h3 {
-            color: white;
-            margin-bottom: 1.5rem;
-            font-weight: 600;
-            font-size: 1.4rem;
-        }
-
-        .footer-contact p {
-            margin: 0.8rem 0;
-            color: #cbd5e0;
-            font-weight: 500;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-            }
-
-            .hero-content h1 {
-                font-size: 2.8rem;
-            }
-
-            .hero-content p {
-                font-size: 1.2rem;
-            }
-
-            .about-content {
-                grid-template-columns: 1fr;
-                text-align: center;
-            }
-
-            .profile-img {
-                max-width: 300px;
-                margin: 2 auto;
-            }
-
-            .education-container {
-                grid-template-columns: 1fr;
-            }
-
-            .repos-header {
-                flex-direction: column;
-                gap: 1.5rem;
-                text-align: center;
-            }
-
-            .repos-grid,
-            .projects-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .skills-container {
-                grid-template-columns: 1fr;
-            }
-
-            .btn {
-                display: block;
-                margin: 10px auto;
-                width: 200px;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="assets/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
+    <a class="skip-link" href="#home">Skip to content</a>
     <!-- Header -->
     <header>
         <div class="container">
             <nav>
                 <div class="logo">Sanchit Mhadgut</div>
-                <ul class="nav-links">
+                <button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu</button>
+                <ul class="nav-links" id="navigation">
                     <li><a href="#home">Home</a></li>
                     <li><a href="#about">About</a></li>
-                    <li><a href="#education">Education</a></li>
+                    <li><a href="#experience">Experience</a></li><li><a href="#education">Education</a></li>
                     <li><a href="#projects">Projects</a></li>
                     <li><a href="#repositories">GitHub</a></li>
                     <li><a href="#skills">Skills</a></li>
@@ -774,11 +32,11 @@
     </header>
 
     <!-- Hero Section -->
-    <section id="home" class="hero">
+    <main><section id="home" class="hero">
         <div class="container">
             <div class="hero-content">
-                <h1>Sanchit Navneet Mhadgut</h1>
-                <p>Embedded Systems & Programming Enthusiast </p>
+                <div class="eyebrow">Embedded systems &middot; Automation &middot; Robotics</div><h1>Sanchit Navneet<br>Mhadgut<span>.</span></h1>
+                <p>Building the bridge between hardware and intelligent control.</p><div class="hero-detail">M.Sc. INFOTECH &middot; Universit&auml;t Stuttgart</div>
                 <a href="#projects" class="btn btn-secondary">View My Projects</a>
                 <a href="#contact" class="btn btn-secondary">Get In Touch</a>
             </div>
@@ -791,14 +49,14 @@
             <h2 class="section-title">About Me</h2>
             <div class="about-content">
                 <div>
-                    <img src="images/sanchit_passport_pic_white.jpeg" 
+                    <img src="images/sanchit_passport_pic_white.jpeg"
                          alt="Sanchit Mhadgut" class="profile-img">
                 </div>
                 <div>
-                    <h3 style="color: #1a202c; margin-bottom: 1.5rem; font-size: 1.8rem; font-weight: 600;">Hi there! I'm Sanchit</h3>
-                    <p style="color: #4a5568; margin-bottom: 1.5rem; font-size: 1.1rem;">I'm an Embedded Systems enthusiast who loves building things that move, measure, automate, or think. Over the years, I've worked on Industrial graded MCUs, integrating sensors, actuators, communication interfaces, and control algorithms.</p>
-                    <p style="color: #4a5568; margin-bottom: 1.5rem; font-size: 1.1rem;">I enjoy turning ideas into working hardware prototypes—whether it's automation, robotics, or IoT. I'm currently studying MSc InfoTech (Embedded Systems) and continuously creating new projects to sharpen my skills.</p>
-                    
+                    <h3>From sensor data to working systems.</h3>
+                    <p>I am an embedded systems engineer and M.Sc. INFOTECH student at Universit&auml;t Stuttgart. At Bosch Sensortec, I work in pre-development on sensor prototypes, real-time firmware and embedded hardware.</p>
+                    <p>My experience spans industrial controllers, connected devices, PCB design and robotics. I enjoy working across the hardware-software boundary: bringing up sensors, implementing communication interfaces and turning control ideas into working prototypes.</p>
+                    <p>Currently, I am developing a camera-LiDAR perception pipeline on Jetson Orin with ROS 2 and local vision-language models.</p>
                     <div class="contact-info">
                         <h4>Contact Information</h4>
                         <p><i class="fas fa-envelope"></i> sanchitmhadgut11@gmail.com</p>
@@ -810,6 +68,7 @@
         </div>
     </section>
 
+<section id="experience"><div class="container"><h2 class="section-title">Engineering Experience</h2><div class="experience-grid"><article class="experience-card"><div class="education-date">Mar 2026 - Present</div><h3>Bosch Sensortec GmbH</h3><div class="role-title">Working Student | Pre-Development, Embedded Systems</div><p class="education-location">Reutlingen, Germany</p><p>Developing MEMS sensor prototypes using Zephyr, FreeRTOS and Nordic platforms. Contributing to robotic arm telemetry, microspeaker architecture and PCB design for embedded prototypes.</p></article><article class="experience-card"><div class="education-date">Oct 2025 - Jan 2026</div><h3>Renn Team | Universit&auml;t Stuttgart</h3><div class="role-title">LV Team Member | Electrics</div><p class="education-location">Stuttgart, Germany</p><p>Contributed to low-voltage embedded software for a Formula Student race car. Designed and tested KiCad PCBs for power distribution and sensor interfacing.</p></article><article class="experience-card"><div class="education-date">Jun 2024 - Sep 2025</div><h3>Ideation Instruments</h3><div class="role-title">Design Engineer | Full Time</div><p class="education-location">Mumbai, India</p><p>Developed industrial embedded controllers and time-schedule systems. Designed and tested PCBs, including an H-bridge motor driver, and implemented Ethernet TCP/UDP and RS-485 firmware.</p></article><article class="experience-card"><div class="education-date">Sep 2023 - Mar 2024</div><h3>Ideation Instruments</h3><div class="role-title">Product Engineer | Training</div><p class="education-location">Mumbai, India</p><p>Developed embedded software and hardware for connected industrial applications, with TCP, UDP and BLE communication.</p></article><article class="experience-card"><div class="education-date">Aug 2023 - Jan 2024</div><h3>Skill Bahn LLP</h3><div class="role-title">Embedded Developer Trainee</div><p class="education-location">Mumbai, India</p><p>Developed IoT and electronics projects for technical education, including ESP32 and STM32 prototypes, BLE/MQTT connectivity and mobile or web interfaces.</p></article><article class="experience-card"><div class="education-date">Jan 2022 - Dec 2023</div><h3>Proactive Technology Services Pvt. Ltd.</h3><div class="role-title">Educational Robotics Developer | Part Time</div><p class="education-location">Hybrid</p><p>Designed control PCBs and embedded software for educational robotics kits, integrating motor drivers, current sensors and microcontrollers. Created BLE mobile interfaces for line-following and obstacle-avoidance robots.</p></article></div></div></section>
     <!-- Education Section -->
     <section id="education">
         <div class="container">
@@ -836,14 +95,14 @@
     <section id="projects">
         <div class="container">
             <h2 class="section-title">Projects</h2>
-            <div class="projects-grid">
+            <div class="projects-grid"><article class="project-card"><div class="project-category">Ongoing &middot; Robotics &amp; perception</div><h3>UGV Perception | ROS 2 &amp; Jetson Orin</h3><p>Developing a mobile robot perception pipeline that combines camera and LiDAR data, sensor synchronization, FastSAM segmentation and a local vision-language model for scene descriptions and actionable commands.</p></article><article class="project-card"><div class="project-category">PCB design &middot; Embedded networking</div><h3>ATM Container Controller | Ethernet</h3><p>Designed circuit schematics and PCB layouts for a microcontroller-based controller with Ethernet hardware. Developed and tested TCP/UDP firmware for communication with a central IT server.</p></article><article class="project-card"><div class="project-category">Control systems &middot; Sensor feedback</div><h3>2-DOF Helicopter | ESP32</h3><p>Implemented cascaded PID control with encoder and IMU feedback. Worked on system modelling, control-loop tuning, documentation and testing.</p></article>
                 <div class="project-card">
                     <h3>ThermoVolt Pro - Chiller | STM32</h3>
                     <p>Designed and developed a multifunctional industrial-grade monitoring and control device featuring 4-digit 7-segment display, RTD-based temperature sensing, power monitoring, relay control, and analog 4-20mA output with user-configurable settings and hysteresis.</p>
                 </div>
                 <div class="project-card">
-                    <h3>Deltz Robot | ROS2 | RPI</h3>
-                    <p>Developed a Deltz robot using Raspberry Pi and ESP32 with ROS2 for control, featuring 3D-printed TPU components, servo actuation, and init color, IR, and limit sensors for precise motion and feedback.</p>
+                    <h3>Deltz Robot | ROS2 | Raspberry Pi</h3>
+                    <p>Developed a Deltz robot using Raspberry Pi and ESP32 with ROS2 for control, featuring 3D-printed TPU components, servo actuation, and color, IR, and limit sensors for precise motion and feedback.</p>
                 </div>
                 <div class="project-card">
                     <h3>VI Gimbal Controller | STM32 - Bachelor Thesis</h3>
@@ -855,8 +114,8 @@
                 </div>
                 <div class="project-card">
                     <h3>Pomodoro Timer | DIY</h3>
-                    <p>Bluetooth enabled time blocking technique, & results are displayed on a 7-Segment screen.</p>
-                    <a href="https://youtu.be/e9URadAbVbU" target="_blank" class="project-link">
+                    <p>Built an ESP32 time-management device with Bluetooth smartphone control and a TM1650-driven 7-segment display for study and break intervals.</p>
+                    <a href="https://youtu.be/e9URadAbVbU" target="_blank" rel="noopener noreferrer" class="project-link">
                         Watch on YouTube <i class="fas fa-external-link-alt"></i>
                     </a>
                 </div>
@@ -869,11 +128,11 @@
         <div class="container">
             <div class="repos-header">
                 <h2 class="section-title" style="margin-bottom: 0;">GitHub Repositories</h2>
-                <a href="https://github.com/sanchitmhadgut" target="_blank" class="btn">
+                <a href="https://github.com/sanchitmhadgut" target="_blank" rel="noopener noreferrer" class="btn">
                     <i class="fab fa-github"></i> View All on GitHub
                 </a>
             </div>
-            
+
             <div id="repos-container">
                 <div class="loading">
                     <i class="fas fa-spinner fa-spin"></i> Loading repositories...
@@ -885,12 +144,12 @@
     <!-- Skills Section -->
     <section id="skills">
         <div class="container">
-            <h2 class="section-title">Skills & Certifications</h2>
+            <h2 class="section-title">Technical Toolkit</h2>
             <div class="skills-container">
                 <div class="skill-category">
                     <h3>Programming Languages</h3>
                     <div class="skill-items">
-                        <div class="skill-item">C</div>
+                        <div class="skill-item">C / C++</div><div class="skill-item">Java</div>
                         <div class="skill-item">Python</div>
                         <div class="skill-item">Micropython</div>
                     </div>
@@ -898,7 +157,7 @@
                 <div class="skill-category">
                     <h3>Embedded Platforms</h3>
                     <div class="skill-items">
-                        <div class="skill-item">STM32</div>
+                        <div class="skill-item">STM32</div><div class="skill-item">Nordic nRF</div><div class="skill-item">Jetson Orin</div>
                         <div class="skill-item">ESP32</div>
                         <div class="skill-item">Raspberry Pi</div>
                         <div class="skill-item">Arduino</div>
@@ -934,23 +193,27 @@
                         <div class="skill-item">I2S</div>
                         <div class="skill-item">BLE</div>
                         <div class="skill-item">UART</div>
-                        <div class="skill-item">CAN</div>
+                        <div class="skill-item">CAN</div><div class="skill-item">Ethernet TCP/UDP</div><div class="skill-item">RS-485</div><div class="skill-item">MQTT</div>
                     </div>
                 </div>
                 <div class="skill-category">
                     <h3>Languages</h3>
                     <div class="skill-items">
                         <div class="skill-item">English (C1)</div>
-                        <div class="skill-item">German A1</div>
+                        <div class="skill-item">German (A2)</div>
                         <div class="skill-item">Hindi (Bilingual Fluency)</div>
                         <div class="skill-item">Marathi (Native Fluency)</div>
-                        <div class="skill-item">German A2 - Learning</div>
+
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
+    <section id="certifications"><div class="container"><h2 class="section-title">Certifications &amp; Community</h2><div class="achievements-grid">
+<article class="achievement-card"><h3>Nordic Developer Academy</h3><p>Bluetooth Low Energy Fundamentals &middot; April 2026<br>nRF Connect SDK Fundamentals &middot; March 2026</p><a href="https://de.linkedin.com/in/sanchit-mhadgut-143193220/" target="_blank" rel="noopener noreferrer">View credentials on LinkedIn</a></article>
+<article class="achievement-card"><h3>Hands-on STEM Education</h3><p>Delivered 120 hours of Python programming and PCB design workshops to 60 diploma students through AMB's C-DSP in Beed, India (June-July 2023).</p><p>Also volunteered with U&amp;I Trust, supporting school students with mathematics through 30+ hours of teaching.</p></article>
+</div></div></section>
     <!-- Memberships & Achievements Section -->
     <section id="achievements">
         <div class="container">
@@ -964,7 +227,7 @@
                     <h3>ISA-VESIT Technical Society Council</h3>
                     <div class="role-item">
                         <div class="role-title">Senior Treasurer</div>
-                        <div class="role-date">Aug 2022 - May 2024</div>
+                        <div class="role-date">Jun 2023 - Feb 2024</div>
                         <div class="role-description">Financial and Sponsorship Management | Junior Council Supervision</div>
                     </div>
                     <div class="role-item">
@@ -975,7 +238,7 @@
                     <div class="role-item">
                         <div class="role-title">SE-Coordinator</div>
                         <div class="role-date">Dec 2021 - July 2022</div>
-                        <div class="role-description">Workshop's Backend Management</div>
+                        <div class="role-description">Workshop logistics and administration</div>
                     </div>
                 </div>
                 <div class="achievement-card">
@@ -991,25 +254,28 @@
         <div class="container">
             <h2 class="section-title">Get In Touch</h2>
             <div class="contact-form">
-                <form id="contactForm">
+                <p class="contact-intro">Have an embedded systems project, a research idea, or an opportunity? Let's talk.</p>
+                <form id="contactForm" action="mailto:sanchitmhadgut11@gmail.com" method="post">
+                    <div class="honeypot" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
                     <div class="form-group">
                         <label for="name">Name</label>
-                        <input type="text" id="name" name="name" required>
+                        <input type="text" id="name" name="name" autocomplete="name" minlength="2" maxlength="100" required>
                     </div>
                     <div class="form-group">
                         <label for="email">Email</label>
-                        <input type="email" id="email" name="email" required>
+                        <input type="email" id="email" name="email" autocomplete="email" maxlength="254" required>
                     </div>
                     <div class="form-group">
                         <label for="message">Message</label>
-                        <textarea id="message" name="message" required></textarea>
+                        <textarea id="message" name="message" minlength="10" maxlength="5000" required></textarea>
                     </div>
-                    <button type="submit" class="btn">Send Message</button>
+                    <button type="submit" class="btn">Send Message</button><p id="form-status" role="status" aria-live="polite"></p><p class="form-note">Your details are used to reply to your enquiry. Prefer email? <a href="mailto:sanchitmhadgut11@gmail.com">sanchitmhadgut11@gmail.com</a></p>
                 </form>
             </div>
         </div>
     </section>
 
+    </main>
     <!-- Footer -->
     <footer>
         <div class="container">
@@ -1019,152 +285,24 @@
                 <p><i class="fas fa-phone"></i> +49 1520463 6662</p>
             </div>
             <div class="social-links">
-                <a href="https://github.com/sanchitmhadgut" target="_blank">
+                <a href="https://github.com/sanchitmhadgut" target="_blank" rel="noopener noreferrer">
                     <i class="fab fa-github"></i>
                 </a>
-                <a href="https://www.linkedin.com/in/sanchit-mhadgut-143193220/" target="_blank">
+                <a href="https://www.linkedin.com/in/sanchit-mhadgut-143193220/" target="_blank" rel="noopener noreferrer">
                     <i class="fab fa-linkedin"></i>
                 </a>
-                <a href="https://twitter.com/sanchitmhadgut" target="_blank">
+                <a href="https://twitter.com/sanchitmhadgut" target="_blank" rel="noopener noreferrer">
                     <i class="fab fa-twitter"></i>
                 </a>
                 <a href="mailto:sanchitmhadgut11@gmail.com">
                     <i class="fas fa-envelope"></i>
                 </a>
             </div>
-            <p>&copy; 2024 Sanchit Navneet Mhadgut. All rights reserved.</p>
+            <p>&copy; <span id="year">2026</span> Sanchit Navneet Mhadgut. All rights reserved.</p>
         </div>
     </footer>
 
-    <script>
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                document.querySelector(this.getAttribute('href')).scrollIntoView({
-                    behavior: 'smooth'
-                });
-            });
-        });
-
-        // Simple form validation
-        document.getElementById('contactForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            alert('Thank you for your message! I\'ll get back to you soon.');
-            this.reset();
-        });
-
-        // Header background change on scroll
-        window.addEventListener('scroll', function() {
-            const header = document.querySelector('header');
-            if (window.scrollY > 100) {
-                header.style.background = 'rgba(0, 0, 0, 0.98)';
-            } else {
-                header.style.background = '#000';
-            }
-        });
-
-        // GitHub Repositories Fetch
-        async function fetchGitHubRepos() {
-            const container = document.getElementById('repos-container');
-            
-            try {
-                const response = await fetch('https://api.github.com/users/sanchitmhadgut/repos?sort=updated&per_page=9');
-                
-                if (!response.ok) {
-                    throw new Error('Failed to fetch repositories');
-                }
-                
-                const repos = await response.json();
-                
-                if (repos.length === 0) {
-                    container.innerHTML = '<div class="error">No repositories found.</div>';
-                    return;
-                }
-                
-                container.innerHTML = `
-                    <div class="repos-grid">
-                        ${repos.map(repo => `
-                            <div class="repo-card">
-                                <h3>
-                                    <a href="${repo.html_url}" target="_blank">
-                                        ${repo.name}
-                                    </a>
-                                </h3>
-                                <p class="repo-description">${repo.description || 'No description available'}</p>
-                                
-                                <div class="repo-meta">
-                                    <div class="repo-language">
-                                        ${repo.language ? `
-                                            <span class="language-color" style="background: ${getLanguageColor(repo.language)}"></span>
-                                            ${repo.language}
-                                        ` : ''}
-                                    </div>
-                                    <div class="repo-stats">
-                                        <span class="repo-stat">
-                                            <i class="fas fa-star"></i> ${repo.stargazers_count}
-                                        </span>
-                                        <span class="repo-stat">
-                                            <i class="fas fa-code-branch"></i> ${repo.forks_count}
-                                        </span>
-                                    </div>
-                                </div>
-                                
-                                ${repo.topics && repo.topics.length > 0 ? `
-                                    <div class="repo-topics">
-                                        ${repo.topics.slice(0, 3).map(topic => `
-                                            <span class="repo-topic">${topic}</span>
-                                        `).join('')}
-                                    </div>
-                                ` : ''}
-                            </div>
-                        `).join('')}
-                    </div>
-                `;
-                
-            } catch (error) {
-                console.error('Error fetching GitHub repos:', error);
-                container.innerHTML = `
-                    <div class="error">
-                        <i class="fas fa-exclamation-triangle"></i>
-                        <p>Failed to load repositories. Please check your internet connection or try again later.</p>
-                        <a href="https://github.com/sanchitmhadgut" target="_blank" class="btn" style="margin-top: 1rem;">
-                            View on GitHub
-                        </a>
-                    </div>
-                `;
-            }
-        }
-
-        // Language colors
-        function getLanguageColor(language) {
-            const colors = {
-                'JavaScript': '#f1e05a',
-                'Python': '#3572A5',
-                'Java': '#b07219',
-                'TypeScript': '#2b7489',
-                'HTML': '#e34c26',
-                'CSS': '#563d7c',
-                'PHP': '#4F5D95',
-                'Ruby': '#701516',
-                'C++': '#f34b7d',
-                'C#': '#178600',
-                'Go': '#00ADD8',
-                'Rust': '#dea584',
-                'Shell': '#89e051',
-                'Vue': '#2c3e50',
-                'React': '#61dafb',
-                'Dart': '#00B4AB',
-                'Kotlin': '#F18E33',
-                'Swift': '#ffac45',
-                'C': '#555555'
-            };
-            
-            return colors[language] || '#000';
-        }
-
-        // Fetch repositories when page loads
-        document.addEventListener('DOMContentLoaded', fetchGitHubRepos);
-    </script>
+    <script src="assets/config.js"></script>
+    <script src="assets/app.js" defer></script>
 </body>
 </html>
