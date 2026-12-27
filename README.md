@@ -33,6 +33,6 @@ No visitor messages are stored locally. Submitted name, email and message are se
 
 Updated from `D:\JobMaterial\Resume\Sanchit_Resume.pdf` (latest general resume, December 2026), compared with the six other resume variants in that folder. The latest resume takes precedence for dates and language level. Earlier variants supply the ATM controller, educational robotics and STEM teaching details.
 
-Nordic certifications were checked against the public [LinkedIn profile](https://de.linkedin.com/in/sanchit-mhadgut-143193220/). Direct LinkedIn access was blocked; public indexed profile content was accessible. Existing project descriptions were preserved and edited for clarity. Repository cards load from the public GitHub API and fall back to a GitHub link if unavailable.
+Nordic certifications were checked against the public [LinkedIn profile](https://de.linkedin.com/in/sanchit-mhadgut-143193220/). Direct LinkedIn access was blocked; public indexed profile content was accessible. Existing project descriptions were preserved and edited for clarity. The website displays curated project descriptions only, with a profile link to GitHub; no repositories are fetched or listed automatically.
 
 The resume PDFs are content sources only and are not included in the website. Content edits belong in `index.html`; styles in `assets/style.css`; interactions in `assets/app.js`.
