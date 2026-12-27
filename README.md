@@ -36,3 +36,5 @@ Updated from `D:\JobMaterial\Resume\Sanchit_Resume.pdf` (latest general resume, 
 Nordic certifications were checked against the public [LinkedIn profile](https://de.linkedin.com/in/sanchit-mhadgut-143193220/). Direct LinkedIn access was blocked; public indexed profile content was accessible. Existing project descriptions were preserved and edited for clarity. The website displays curated project descriptions only, with a profile link to GitHub; no repositories are fetched or listed automatically.
 
 The resume PDFs are content sources only and are not included in the website. Content edits belong in `index.html`; styles in `assets/style.css`; interactions in `assets/app.js`.
+
+Experience descriptions also incorporate owner-provided details about gas-sensor firmware, benchmarking, robotic-hand sensor fusion, industrial and railway systems, Raspberry Pi audio products, 500 educational robotics boards, and professional Adobe editing skills.
