@@ -2,11 +2,21 @@
 
 Responsive HTML/CSS/JavaScript portfolio with a Node.js contact email API. Node 22+ is required; there are no runtime npm dependencies.
 
+## Live GitHub Pages contact form
+
+The website now submits directly to `https://formsubmit.co/sanchitmhadgut11@gmail.com`. FormSubmit provides the hosted email backend; GitHub Pages cannot run `server.js`. No Resend key or Node host is needed for this default mode. The service handles a spam check and shows its confirmation page after submission.
+
+**One-time activation:** submit the published form, check `sanchitmhadgut11@gmail.com` (including Spam) for the FormSubmit activation email, and confirm the form. Then submit another message to verify delivery. Until activation is complete, email delivery is not ready. See [FormSubmit setup](https://formsubmit.co/).
+
+The form sends the visitor's name, email and message to FormSubmit for delivery to this inbox. The visitor's email is used for replies. The destination is configured in the form action and `assets/config.js`. Never put email passwords or API secrets in frontend files.
+
+The instructions below describe the **optional self-hosted Node/Resend backend**, not the default GitHub Pages setup. To use it, change `CONTACT_ENDPOINT` in `assets/config.js` to its `/api/contact` URL (or an empty string when the Node server hosts the page).
+
 ## Run locally
 
 1. Copy `.env.example` to `.env`.
 2. Set `RESEND_API_KEY`, `CONTACT_FROM` (a sender on your verified domain), and `CONTACT_TO`.
-3. Run `npm start` and visit `http://localhost:3000`.
+3. Set `CONTACT_ENDPOINT` in `assets/config.js` to an empty string to use the local API, then run `npm start` and visit `http://localhost:3000`.
 4. Run `npm test` for API integration tests. Tests mock email delivery and send no real emails.
 
 The form returns an unavailable message until email credentials are configured. It never claims delivery when configuration is absent or the provider rejects the request. A successful response means Resend accepted the email, not that it reached the inbox.
@@ -27,7 +37,7 @@ The contact API uses the [Resend email API](https://resend.com/docs/api-referenc
 
 The API validates input, limits request size, includes a honeypot, allows only configured browser origins, and limits each socket IP to five attempts per ten minutes. Rate limits are in memory and reset on restart. Behind a reverse proxy, visitors may share a socket IP; configure a trusted platform-level rate limiter before a public launch. Multiple instances need a shared rate limiter. CORS alone does not prevent non-browser spam.
 
-No visitor messages are stored locally. Submitted name, email and message are sent to Resend for delivery to `CONTACT_TO`. The visitor email is set as `reply_to`; the recipient cannot be chosen by the visitor.
+In Node/Resend mode, no visitor messages are stored locally. Submitted name, email and message are sent to Resend for delivery to `CONTACT_TO`, which defaults to `sanchitmhadgut11@gmail.com` when omitted. The visitor email is set as `reply_to`; the recipient cannot be chosen by the visitor.
 
 ## Content sources
 

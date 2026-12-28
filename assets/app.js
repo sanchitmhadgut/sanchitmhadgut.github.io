@@ -16,7 +16,12 @@ document.querySelectorAll('.social-links a').forEach(link => {
   link.setAttribute('aria-label', new URL(link.href).hostname || 'Email Sanchit');
 });
 const form = document.querySelector('#contactForm');
+const contactEndpoint = window.CONTACT_ENDPOINT || '/api/contact';
+form.action = contactEndpoint;
 form.addEventListener('submit', async event => {
+  // FormSubmit handles delivery and CAPTCHA on its hosted page.
+  // Use native submission so its verification flow can finish normally.
+  if (new URL(contactEndpoint, window.location.href).origin === 'https://formsubmit.co') return;
   event.preventDefault();
   if (!form.reportValidity()) return;
   const status = document.querySelector('#form-status');
@@ -24,9 +29,11 @@ form.addEventListener('submit', async event => {
   button.disabled = true;
   status.textContent = 'Sending your message…';
   try {
-    const response = await fetch(window.CONTACT_ENDPOINT || '/api/contact', {
+    const data = Object.fromEntries(new FormData(form));
+    data.website = data._honey || '';
+    const response = await fetch(contactEndpoint, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      body: JSON.stringify(data),
       signal: AbortSignal.timeout(20000)
     });
     const result = await response.json().catch(() => ({}));

@@ -1,3 +1,3 @@
-// For GitHub Pages, set this to your deployed backend URL + /api/contact.
-// Leave empty when the Node server hosts both the website and API.
-window.CONTACT_ENDPOINT = '';
+// Hosted form delivery works with GitHub Pages and requires recipient activation.
+// To use the optional Node backend instead, set this to its /api/contact URL.
+window.CONTACT_ENDPOINT = 'https://formsubmit.co/sanchitmhadgut11@gmail.com';

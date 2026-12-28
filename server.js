@@ -59,12 +59,12 @@ export function createServer({ env = process.env, send = fetch } = {}) {
           typeof message !== 'string' || message.trim().length < 10 || message.length > 5000) {
         return json(400, { error: 'Enter a name (2–100 characters), valid email and message (10–5000 characters).' });
       }
-      if (!env.RESEND_API_KEY || !env.CONTACT_FROM || !env.CONTACT_TO) return json(503, { error: 'Contact form is temporarily unavailable. Please email me directly.' });
+      if (!env.RESEND_API_KEY || !env.CONTACT_FROM) return json(503, { error: 'Contact form is temporarily unavailable. Please email me directly.' });
       try {
         const upstream = await send('https://api.resend.com/emails', {
           method: 'POST',
           headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-          body: JSON.stringify({ from: env.CONTACT_FROM, to: [env.CONTACT_TO], reply_to: email.trim(), subject: `Portfolio enquiry from ${name.trim()}`, text: `Name: ${name.trim()}\nEmail: ${email.trim()}\n\n${message.trim()}` }),
+          body: JSON.stringify({ from: env.CONTACT_FROM, to: [env.CONTACT_TO || 'sanchitmhadgut11@gmail.com'], reply_to: email.trim(), subject: `Portfolio enquiry from ${name.trim()}`, text: `Name: ${name.trim()}\nEmail: ${email.trim()}\n\n${message.trim()}` }),
           signal: AbortSignal.timeout(12000)
         });
         if (!upstream.ok) throw new Error('Email provider rejected request');

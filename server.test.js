@@ -31,6 +31,18 @@ test('invalid input, blocked origins, and honeypots never send email', async t =
   assert.equal((await post(valid, 'https://untrusted.example')).status, 403);
   assert.equal((await post({ ...valid, website: 'spam' })).status, 200);
 });
+test('recipient defaults to Sanchit inbox when CONTACT_TO is not configured', async t => {
+  let recipient;
+  const { post } = await setup(t, {
+    env: { RESEND_API_KEY: 'test-only', CONTACT_FROM: 'portfolio@example.com' },
+    send: async (_, options) => {
+      recipient = JSON.parse(options.body).to;
+      return Response.json({ id: 'test-default-recipient' });
+    }
+  });
+  assert.equal((await post(valid)).status, 200);
+  assert.deepEqual(recipient, ['sanchitmhadgut11@gmail.com']);
+});
 test('missing configuration and upstream failure do not report success', async t => {
   const unconfigured = await setup(t, { env: {} });
   assert.equal((await unconfigured.post(valid)).status, 503);
